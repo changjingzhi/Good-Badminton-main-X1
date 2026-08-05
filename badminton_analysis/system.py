@@ -125,7 +125,7 @@ class BadmintonAnalysisSystem:
                  pose_mode='balanced', pose_family='rtmpose',
                  yolo_pose_model='weights/yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem', show_pose_roi=True,
                  use_qnn=False, mjpeg_streamer=None, frame_skip=1,
-                 loop=False, force_detect=False):
+                 loop=None, force_detect=False):
         self.video_path = video_path
         self.show_display = show_display
         self.language = language
@@ -138,7 +138,8 @@ class BadmintonAnalysisSystem:
         self.use_qnn = use_qnn
         self.mjpeg_streamer = mjpeg_streamer
         self.frame_skip = max(1, int(frame_skip))
-        self._loop = bool(loop)
+        # _loop: None = 不循环, -1 = 无限循环, >0 = 指定循环次数
+        self._loop = loop
         self._force_detect = bool(force_detect)
 
         # --- Headless detection: force display off when no X server ---
@@ -304,8 +305,10 @@ class BadmintonAnalysisSystem:
         loop_count = 0
         while True:
             loop_count += 1
-            if loop_count > 1 and not self._loop:
-                break
+            if self._loop is None:
+                break  # 不循环
+            if self._loop > 0 and loop_count > self._loop:
+                break  # 达到指定循环次数
 
             if loop_count > 1:
                 print(f"\n--- 循环 #{loop_count} ---")
@@ -359,7 +362,7 @@ class BadmintonAnalysisSystem:
         # ── Final wrap-up ──
         self.end_time = time.time()
         processing_time = self.end_time - self.start_time
-        total_loops = loop_count - 1 if self._loop else 1
+        total_loops = loop_count - 1 if self._loop is not None else 1
 
         print(f"\n处理完成 ({total_loops} 次循环):")
         print(f"原始视频时长: {video_duration:.2f} 秒")

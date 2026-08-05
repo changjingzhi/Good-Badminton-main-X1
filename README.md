@@ -214,7 +214,7 @@ badminton_analysis/
 | `--stream-quality` | 视频流 JPEG 质量 (1-100) |
 | `--stream-skip` | 视频流帧跳过数 |
 | `--frame-skip` | 推理帧跳过数 |
-| `--loop` | 循环播放视频流 |
+| `--loop` | 循环播放，`--loop` 无限循环，`--loop N` 循环 N 次 |
 
 ### 相关组件
 

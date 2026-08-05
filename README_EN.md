@@ -214,7 +214,7 @@ QNN models in the `weights/` directory are compiled specifically for the Qualcom
 | `--stream-quality` | Video stream JPEG quality (1-100) |
 | `--stream-skip` | Video stream frame skip count |
 | `--frame-skip` | Inference frame skip count |
-| `--loop` | Loop video stream playback |
+| `--loop` | Loop playback, `--loop` for infinite, `--loop N` for N times |
 
 ### Related Components
 
