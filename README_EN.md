@@ -77,8 +77,11 @@ On first run, if required weight files are missing, the program will attempt to 
 **Method 2: Manual download script**
 
 ```bash
-# Download all weight files
+# Download required weight files (recommended, saves bandwidth)
 python download_weights.py
+
+# Download all 12 weight files (including QNN/ONNX/RTMO variants)
+python download_weights.py --all
 
 # Check for missing files only
 python download_weights.py --check
@@ -92,16 +95,20 @@ python download_weights.py --force
 
 **Method 3: Manual download**
 
-Go to the [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) page, download the required weight files, and place them in the `weights/` directory.
+Go to the [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) page, pick the weight files you need, and place them in the `weights/` directory.
 
-**Required weight files:**
+> 💡 **Bandwidth note**: `download_weights.py` downloads only the required `yolo11s-ball.pt` (~18 MB) by default. For QNN NPU models, ONNX variants, or other pose models, use `--all` or visit the Releases page to manually select files.
+
+**All weight files:**
 
 | File | Purpose | Required |
 |------|------|------|
 | `yolo11s-ball.pt` | Shuttlecock detection model (PyTorch) | ✅ Yes |
 | `yolo11n-pose.pt` | Pose estimation model (PyTorch, yolo-pose mode) | No |
-| `rtmo-*.onnx` | RTMPose/RTMO pose estimation models (ONNX) | No |
-| `*_qcs8550_fp16.qnn236.ctx.bin.aidem` | QNN NPU inference models | No |
+| `yolo11s-ball.onnx` / `yolo11n-pose.onnx` | YOLO ONNX exported models | No |
+| `*_qcs8550_*.qnn236.ctx.bin.aidem` | QNN NPU models (Snapdragon only) | No |
+| `rtmo-s_*.onnx` / `rtmpose-s_*.onnx` | RTMPose/RTMO pose estimation (ONNX) | No |
+| `yolox_nano_*.onnx` | YOLOX-Nano person detection (ONNX) | No |
 
 ### First Run Workflow
 

@@ -136,23 +136,34 @@ WEIGHT_CHECKSUMS = {
 }
 
 
-def download_weights(force=False, files=None):
+def download_weights(force=False, files=None, all_files=False):
     """
     下载权重文件到 weights/ 目录。
 
+    默认只下载必需（required=True）的权重文件，以节省网络资源。
+    使用 --all 可下载全部文件。
+
     Args:
         force: 是否强制重新下载已存在的文件
-        files: 指定要下载的文件名列表，None 表示下载全部
+        files: 指定要下载的文件名列表，None 表示自动选择
+        all_files: 是否下载全部文件（含非必需）
 
     Returns:
         bool: 所有必需文件是否就绪
     """
     weights_dir = get_weights_dir()
     print(f"📦 权重文件目录: {weights_dir}")
-    print(f"📡 下载源: {GITHUB_REPO} Releases\n")
+    print(f"📡 下载源: {GITHUB_REPO} Releases")
 
     if files is None:
-        files = list(WEIGHT_FILES.keys())
+        if all_files:
+            files = list(WEIGHT_FILES.keys())
+            print(f"📋 模式: 下载全部 ({len(files)} 个文件)\n")
+        else:
+            files = [f for f, info in WEIGHT_FILES.items() if info.get("required", False)]
+            print(f"📋 模式: 仅下载必需文件 ({len(files)} 个)\n")
+    else:
+        print()
 
     all_ready = True
     success_count = 0
@@ -194,8 +205,8 @@ def download_weights(force=False, files=None):
     print(f"\n{'=' * 50}")
     print(f"📊 下载汇总: {success_count} 成功, {skip_count} 跳过, {fail_count} 失败")
     if not all_ready:
-        print(f"\n⚠️  部分必需权重文件缺失！")
-        print(f"   请手动从以下地址下载并放到 {weights_dir}/ :")
+        print(f"\n💡 提示: 使用 --all 下载全部 {len(WEIGHT_FILES)} 个权重文件")
+        print(f"   非必需模型（如 QNN/RTMO/ONNX 变体）请按需手动下载：")
         print(f"   https://github.com/{GITHUB_REPO}/releases")
     else:
         print(f"✅ 所有权重文件就绪！")
@@ -231,12 +242,16 @@ if __name__ == "__main__":
         description="从 GitHub Releases 下载模型权重文件"
     )
     parser.add_argument(
+        "--all", action="store_true",
+        help="下载全部权重文件（含非必需）；默认仅下载必需文件以节省网络资源"
+    )
+    parser.add_argument(
         "--force", action="store_true",
-        help="强制重新下载所有文件（覆盖已存在的）"
+        help="强制重新下载已存在的文件"
     )
     parser.add_argument(
         "--files", nargs="+", default=None,
-        help="指定要下载的文件名（空格分隔），默认下载全部"
+        help="指定要下载的文件名（空格分隔）"
     )
     parser.add_argument(
         "--list", action="store_true",
@@ -268,4 +283,4 @@ if __name__ == "__main__":
             print("✅ 所有必需权重文件就绪")
             sys.exit(0)
 
-    download_weights(force=args.force, files=args.files)
+    download_weights(force=args.force, files=args.files, all_files=args.all)

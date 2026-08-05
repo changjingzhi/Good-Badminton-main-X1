@@ -78,8 +78,11 @@ pip install -r requirements.txt
 **方式二：手动运行下载脚本**
 
 ```bash
-# 下载所有权重文件
+# 下载必需的权重文件（推荐，省流量）
 python download_weights.py
+
+# 下载全部 12 个权重文件（含 QNN/ONNX/RTMO 变体）
+python download_weights.py --all
 
 # 仅检查缺失文件
 python download_weights.py --check
@@ -93,16 +96,20 @@ python download_weights.py --force
 
 **方式三：手动下载**
 
-前往 [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) 页面，下载需要的权重文件放到 `weights/` 目录。
+前往 [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) 页面，按需下载权重文件放到 `weights/` 目录。
 
-**所需权重文件：**
+> 💡 **网络资源提示**：`download_weights.py` 默认仅下载必需的 `yolo11s-ball.pt`（约 18 MB）。如需 QNN NPU 模型、ONNX 变体或其他姿态模型，请使用 `--all` 或前往 Releases 页面手动选择下载。
+
+**所有权重文件一览：**
 
 | 文件 | 用途 | 必需 |
 |------|------|------|
 | `yolo11s-ball.pt` | 羽毛球检测模型 (PyTorch) | ✅ 是 |
 | `yolo11n-pose.pt` | 姿态估计模型 (PyTorch, yolo-pose 模式) | 否 |
-| `rtmo-*.onnx` | RTMPose/RTMO 姿态估计模型 (ONNX) | 否 |
-| `*_qcs8550_fp16.qnn236.ctx.bin.aidem` | QNN NPU 推理模型 | 否 |
+| `yolo11s-ball.onnx` / `yolo11n-pose.onnx` | YOLO ONNX 导出模型 | 否 |
+| `*_qcs8550_*.qnn236.ctx.bin.aidem` | QNN NPU 推理模型（高通平台专用） | 否 |
+| `rtmo-s_*.onnx` / `rtmpose-s_*.onnx` | RTMPose/RTMO 姿态估计 (ONNX) | 否 |
+| `yolox_nano_*.onnx` | YOLOX-Nano 人体检测 (ONNX) | 否 |
 
 ### 第一次运行流程
 
