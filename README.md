@@ -128,25 +128,6 @@ python main.py --use-qnn \
   --language zh
 ```
 
-### 姿态模型选择
-
-```bash
-# 默认：两阶段 RTMPose balanced
-python main.py --video-path videos/demo.mp4 --pose-family rtmpose --pose-mode balanced
-
-# 更轻量的一阶段 RTMO
-python main.py --video-path videos/demo.mp4 --pose-family rtmo --pose-mode lightweight
-
-# 使用 Ultralytics YOLO Pose
-python main.py --video-path videos/demo.mp4 --pose-family yolo-pose --yolo-pose-model yolo11n-pose.pt
-```
-
-RTMPose 模型档位：
-
-- `lightweight`：速度优先。
-- `balanced`：默认配置，速度和效果折中。
-- `performance`：更大模型，速度更慢，通常更适合追求检测质量。
-
 ### 常用参数
 
 ```text

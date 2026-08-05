@@ -127,25 +127,6 @@ python main.py --use-qnn \
   --language en
 ```
 
-### Pose Model Selection
-
-```bash
-# Default: two-stage RTMPose balanced
-python main.py --video-path videos/demo.mp4 --pose-family rtmpose --pose-mode balanced
-
-# Lighter one-stage RTMO
-python main.py --video-path videos/demo.mp4 --pose-family rtmo --pose-mode lightweight
-
-# Use Ultralytics YOLO Pose
-python main.py --video-path videos/demo.mp4 --pose-family yolo-pose --yolo-pose-model yolo11n-pose.pt
-```
-
-RTMPose / RTMO modes:
-
-- `lightweight`: prioritizes speed.
-- `balanced`: default tradeoff between speed and quality.
-- `performance`: larger model, slower, usually better for detection quality.
-
 ### Common Arguments
 
 ```text
