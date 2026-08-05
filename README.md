@@ -132,7 +132,8 @@ python main.py --use-qnn \
   --yolo-pose-model weights/yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem \
   --language en \
   --loop \
-  --stream-port 11451
+  --stream-port 11451 \
+  --force-detect
 ```
 
 ### 常用参数
@@ -215,6 +216,7 @@ badminton_analysis/
 | `--stream-skip` | 视频流帧跳过数 |
 | `--frame-skip` | 推理帧跳过数 |
 | `--loop` | 循环播放，`--loop` 无限循环，`--loop N` 循环 N 次 |
+| `--force-detect` | 强制检测所有帧（跳过球场模板匹配） |
 
 ### 相关组件
 

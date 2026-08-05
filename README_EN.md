@@ -131,7 +131,8 @@ python main.py --use-qnn \
   --yolo-pose-model weights/yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem \
   --language en \
   --loop \
-  --stream-port 11451
+  --stream-port 11451 \
+  --force-detect
 ```
 
 ### Common Arguments
@@ -215,6 +216,7 @@ QNN models in the `weights/` directory are compiled specifically for the Qualcom
 | `--stream-skip` | Video stream frame skip count |
 | `--frame-skip` | Inference frame skip count |
 | `--loop` | Loop playback, `--loop` for infinite, `--loop N` for N times |
+| `--force-detect` | Force detection on all frames (skip court template matching) |
 
 ### Related Components
 
