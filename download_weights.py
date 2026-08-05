@@ -18,7 +18,7 @@ RELEASES_BASE = f"https://github.com/{GITHUB_REPO}/releases/latest/download"
 # 也可以指定固定版本 tag:
 # RELEASES_BASE = f"https://github.com/{GITHUB_REPO}/releases/download/v1.0.0"
 
-# ── 需要下载的权重文件列表 ────────────────────────────────────────────
+# ── 需要下载的权重文件列表（与 Releases 实际文件同步） ──────────────
 WEIGHT_FILES = {
     # ── YOLO11 PyTorch 模型（CPU/GPU 推理） ──
     "yolo11s-ball.pt": {
@@ -30,27 +30,49 @@ WEIGHT_FILES = {
         "required": False,  # RTMPose 用户不需要
     },
 
-    # ── QNN NPU 模型（高通骁龙 NPU 推理） ──
-    "yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem": {
-        "description": "YOLO11s 羽毛球检测模型 (QNN NPU)",
+    # ── YOLO11 ONNX 模型 ──
+    "yolo11s-ball.onnx": {
+        "description": "YOLO11s 羽毛球检测模型 (ONNX)",
         "required": False,
     },
-    "yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem": {
-        "description": "YOLO11n 姿态估计模型 (QNN NPU)",
+    "yolo11n-pose.onnx": {
+        "description": "YOLO11n 姿态估计模型 (ONNX)",
         "required": False,
     },
 
-    # ── RTMO ONNX 模型（轻量/均衡/高性能三档） ──
+    # ── QNN NPU 模型（高通 QCS8550 NPU） ──
+    "yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem": {
+        "description": "YOLO11s 羽毛球检测 (QNN FP16)",
+        "required": False,
+    },
+    "yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem": {
+        "description": "YOLO11n 姿态估计 (QNN FP16)",
+        "required": False,
+    },
+    "yolo11s-ball_qcs8550_w8a8.qnn236.ctx.bin.aidem": {
+        "description": "YOLO11s 羽毛球检测 (QNN W8A8 量化)",
+        "required": False,
+    },
+    "yolo11n-pose_qcs8550_w8a8.qnn236.ctx.bin.aidem": {
+        "description": "YOLO11n 姿态估计 (QNN W8A8 量化)",
+        "required": False,
+    },
+    "yolo11n-pose_qcs8550_w8a16.qnn236.ctx.bin": {
+        "description": "YOLO11n 姿态估计 (QNN W8A16 量化)",
+        "required": False,
+    },
+
+    # ── RTMPose / RTMO / YOLOX ONNX 模型 ──
     "rtmo-s_8xb32-600e_body7-640x640-dac2bf74_20231211.onnx": {
-        "description": "RTMO-S 姿态估计模型 (轻量级)",
+        "description": "RTMO-S 姿态估计 (轻量级)",
         "required": False,
     },
-    "rtmo-m_16xb16-600e_body7-640x640-39e78cc4_20231211.onnx": {
-        "description": "RTMO-M 姿态估计模型 (均衡)",
+    "rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.onnx": {
+        "description": "RTMPose-S 姿态估计 (SimCC)",
         "required": False,
     },
-    "rtmo-l_16xb16-600e_body7-640x640-b37118ce_20231211.onnx": {
-        "description": "RTMO-L 姿态估计模型 (高性能)",
+    "yolox_nano_8xb8-300e_humanart-40f6f0d0.onnx": {
+        "description": "YOLOX-Nano 人体检测 (ONNX)",
         "required": False,
     },
 }
