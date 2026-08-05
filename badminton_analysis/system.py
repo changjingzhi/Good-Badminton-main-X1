@@ -68,8 +68,12 @@ def load_runtime_dependencies():
     SCHEMA_VERSION = _SCHEMA_VERSION
 
 
-def _auto_download_weights():
-    """自动从 GitHub Releases 下载缺失的必需权重文件。
+def _auto_download_weights(filenames=None):
+    """自动从 GitHub Releases 下载缺失的权重文件。
+
+    Args:
+        filenames: 要下载的文件名列表。为 None 时仅下载必需文件（yolo11s-ball.pt）；
+                   指定时下载给定的文件。
 
     仅在主项目目录下有效（能找到 download_weights.py 时）。
     """
@@ -82,24 +86,30 @@ def _auto_download_weights():
         if not os.path.exists(downloader):
             return False
 
-        # 使用 subprocess 调用下载脚本
         import subprocess
         python = sys.executable
-        result = subprocess.run(
-            [python, downloader, "--check"],
-            capture_output=True, text=True, timeout=30,
-            cwd=script_dir
-        )
-        if result.returncode != 0:
-            # 有缺失的必需文件，尝试下载
-            print("   正在从 GitHub Releases 下载权重文件...")
+
+        if filenames:
+            # 下载指定的文件
+            cmd = [python, downloader, "--files"] + list(filenames)
+        else:
+            # 仅下载必需文件
             result = subprocess.run(
-                [python, downloader],
-                capture_output=False, timeout=600,
+                [python, downloader, "--check"],
+                capture_output=True, text=True, timeout=30,
                 cwd=script_dir
             )
-            return result.returncode == 0
-        return True
+            if result.returncode == 0:
+                return True  # 所有必需文件已就绪
+            cmd = [python, downloader]
+
+        print("   正在从 GitHub Releases 下载权重文件...")
+        result = subprocess.run(
+            cmd,
+            capture_output=False, timeout=600,
+            cwd=script_dir
+        )
+        return result.returncode == 0
     except Exception as e:
         print(f"   ⚠️  自动下载失败: {e}")
         return False
@@ -156,12 +166,23 @@ class BadmintonAnalysisSystem:
                 f"Input video not found: {self.video_path}\n"
                 "Pass a valid video file with --video-path."
             )
+        # ── 权重文件检查与自动下载 ──
+        _missing_models = []
         if not os.path.exists(self.ball_model_path):
-            print(f"\n⚠️  未找到羽毛球检测模型: {self.ball_model_path}")
+            _missing_models.append(os.path.basename(self.ball_model_path))
+
+        if self.use_qnn:
+            # QNN 模式还需检查姿态模型
+            qnn_pose_path = self.yolo_pose_model
+            if not os.path.exists(qnn_pose_path):
+                _missing_models.append(os.path.basename(qnn_pose_path))
+
+        if _missing_models:
+            print(f"\n⚠️  未找到模型文件: {_missing_models}")
             print(f"   正在尝试从 GitHub Releases 自动下载...")
-            if not _auto_download_weights():
+            if not _auto_download_weights(filenames=_missing_models):
                 raise FileNotFoundError(
-                    f"Ball detection model not found: {self.ball_model_path}\n"
+                    f"Model(s) not found: {_missing_models}\n"
                     "Download from: https://github.com/changjingzhi/Good-Badminton-main-X1/releases\n"
                     "Or run: python download_weights.py"
                 )
