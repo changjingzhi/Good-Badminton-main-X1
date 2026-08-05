@@ -115,38 +115,6 @@ python download_weights.py --force
 
 本项目针对 [Rhino Pi-X1 (Ubuntu OS)](https://rhinopi.docs.aidlux.com/rhino-x1-ubuntu/) 平台做了高通 QNN NPU 推理优化。
 
-#### 基础运行流程
-
-1. 下载权重文件（参见上方步骤 0），准备输入视频。
-2. 运行基础命令：
-
-```bash
-python main.py --video-path videos/demo.mp4
-```
-
-3. 如果没有传 `--template-path`，程序会弹出文件选择框，让你选择一张球场模板图。模板图通常选视频里视角稳定、球场线清楚的一帧。
-4. 程序会先尝试自动检测球场边界，并保存 `outputs/<视频文件名>/auto_court_preview.png`。预览窗口按 Enter/Y 接受自动结果；按 M/R/Esc 进入手动四角标注。
-5. 如果进入手动标注，按图片顶部提示依次点击球场四个角点：左上、右上、右下、左下。
-
-![球场标注示例](assets/label_court_example.png)
-
-6. 点完四个点后，窗口会显示绿色球场框和蓝色姿态检测 ROI 框。ROI 由程序根据球场自动生成。
-7. 标注结果会保存到 `outputs/<视频文件名>/court_annotations.txt`。同一个输出目录下再次运行会复用这个文件，不会重复要求标注。
-8. 分析结束后，查看 `outputs/<视频文件名>/detect_<视频文件名>.mp4`、`detections.jsonl` 和 `position_visualizations/`。
-
-为什么要标注球场四点：
-
-- 四个角点用于建立图像坐标到标准羽毛球场坐标的映射。
-- 球员过滤主要依赖球场坐标，能把观众、裁判、场外人员过滤掉。
-- 上下半场球员判断、移动距离、速度、回合统计、热力图和散点图都依赖这个映射。
-- 回合检测基于球场模板匹配：连续多帧识别为比赛视图时开始回合，连续多帧离开比赛视图时结束回合。
-- 姿态检测 ROI 只用于减少推理区域和提升速度；它会自动从球场范围扩展生成。
-- 羽毛球检测仍在整帧上执行，轨迹显示会按球场横向范围加 padding 做基础过滤。
-
-如果你换了视频视角、裁切方式或模板图，需要删除对应输出目录里的 `court_annotations.txt`，重新标注四点。
-
-#### QNN NPU 加速推理
-
 通过 `--use-qnn` 参数启用高通 NPU 推理，使用 AidLite QNN 推理引擎代替 CPU/GPU 推理，大幅降低延迟和功耗。
 
 > 💡 首次使用需先下载 QNN 模型：`python download_weights.py`

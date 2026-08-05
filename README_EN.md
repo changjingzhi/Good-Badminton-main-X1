@@ -114,38 +114,6 @@ Go to the [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/rele
 
 This project is optimized for Qualcomm® QNN NPU inference on the [Rhino Pi-X1 (Ubuntu OS)](https://rhinopi.docs.aidlux.com/rhino-x1-ubuntu/) platform.
 
-#### Basic Run Workflow
-
-1. Download weight files (see Step 0 above) and prepare your input video.
-2. Run the basic command:
-
-```bash
-python main.py --video-path videos/demo.mp4
-```
-
-3. If `--template-path` is not provided, the program opens a file picker for a court template image. Usually, choose a stable frame with clear court lines.
-4. The program first tries to detect the court boundary automatically and saves `outputs/<video_name>/auto_court_preview.png`. Press Enter/Y in the preview window to accept it, or press M/R/Esc to switch to manual four-corner annotation.
-5. If manual annotation is used, follow the prompt at the top of the image and click the four court corners in order: top-left, top-right, bottom-right, bottom-left.
-
-![Court annotation example](assets/label_court_example.png)
-
-6. After the four points are selected, the window shows a green court box and a blue pose-detection ROI. The ROI is generated automatically from the court area.
-7. The annotation is saved to `outputs/<video_name>/court_annotations.txt`. Re-running with the same output directory reuses this file.
-8. After analysis finishes, check `outputs/<video_name>/detect_<video_name>.mp4`, `detections.jsonl`, and `position_visualizations/`.
-
-Why four court points are required:
-
-- The four corners establish the mapping from image coordinates to standard badminton court coordinates.
-- Player filtering mainly depends on court coordinates, which helps remove spectators, referees, and people outside the court.
-- Upper/lower court player assignment, movement distance, speed, rally statistics, heatmaps, and scatter plots all depend on this mapping.
-- Rally detection uses court template matching: consecutive court-view frames start a rally, and consecutive non-court-view frames end it.
-- The pose ROI only reduces the inference area and improves speed. It is automatically expanded from the court area.
-- Shuttlecock detection still runs on the full frame, with basic filtering based on the horizontal court range plus padding.
-
-If the video angle, crop, or template image changes, delete the corresponding `court_annotations.txt` and annotate the four points again.
-
-#### QNN NPU Accelerated Inference
-
 Use `--use-qnn` to enable Snapdragon NPU inference via the AidLite QNN engine, replacing CPU/GPU inference for significantly lower latency and power consumption.
 
 > 💡 Download QNN models first: `python download_weights.py`
