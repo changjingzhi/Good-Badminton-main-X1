@@ -115,7 +115,14 @@ python download_weights.py --force
 
 通过 `--use-qnn` 参数启用高通 NPU 推理，使用 AidLite QNN 推理引擎代替 CPU/GPU 推理，大幅降低延迟和功耗。
 
-> 💡 QNN 模型会在首次运行时自动下载，也可手动执行：`python download_weights.py`
+> � 使用 QNN 推理需下载以下两个模型（`python download_weights.py` 默认下载）：
+>
+> | 模型文件 | 用途 |
+> |---------|------|
+> | `yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem` | 羽毛球检测 |
+> | `yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem` | 姿态估计 |
+>
+> 前往 [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) 页面也可手动下载，放到 `weights/` 目录。
 
 ```bash
 # 启用 QNN NPU 推理

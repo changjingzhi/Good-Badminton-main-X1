@@ -114,7 +114,14 @@ This project is optimized for Qualcomm® QNN NPU inference on the [Rhino Pi-X1 (
 
 Use `--use-qnn` to enable Snapdragon NPU inference via the AidLite QNN engine, replacing CPU/GPU inference for significantly lower latency and power consumption.
 
-> 💡 QNN models will be auto-downloaded on first run, or run: `python download_weights.py`
+> � QNN inference requires the following two models (downloaded by default with `python download_weights.py`):
+>
+> | Model File | Purpose |
+> |-----------|---------|
+> | `yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem` | Shuttlecock detection |
+> | `yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem` | Pose estimation |
+>
+> Or download manually from [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) and place in `weights/`.
 
 ```bash
 # Enable QNN NPU inference
