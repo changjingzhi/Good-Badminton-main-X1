@@ -130,7 +130,9 @@ python main.py --use-qnn \
   --video-path videos/demo.mp4 \
   --ball-model weights/yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem \
   --yolo-pose-model weights/yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem \
-  --language en
+  --language en \
+  --loop \
+  --stream-port 11451
 ```
 
 ### 常用参数
