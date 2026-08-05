@@ -121,9 +121,9 @@ class BadmintonAnalysisSystem:
                  show_court_trajectory=True, show_shuttlecock_trajectory=True,
                  show_player_stats=True, show_performance_stats=False, 
                  save_images=False, language='zh', output_dir=None,
-                 ball_model_path='weights/yolo11s-ball.pt', template_path=None,
+                 ball_model_path='weights/yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem', template_path=None,
                  pose_mode='balanced', pose_family='rtmpose',
-                 yolo_pose_model='yolo11n-pose.pt', show_pose_roi=True,
+                 yolo_pose_model='weights/yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem', show_pose_roi=True,
                  use_qnn=False, mjpeg_streamer=None, frame_skip=1,
                  loop=False, force_detect=False):
         self.video_path = video_path

@@ -21,13 +21,24 @@ RELEASES_BASE = f"https://github.com/{GITHUB_REPO}/releases/latest/download"
 # ── 需要下载的权重文件列表（与 Releases 实际文件同步） ──────────────
 WEIGHT_FILES = {
     # ── YOLO11 PyTorch 模型（CPU/GPU 推理） ──
+    # ── QNN NPU 模型（高通 QCS8550 NPU，必需） ──
+    "yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem": {
+        "description": "YOLO11s 羽毛球检测 (QNN FP16)",
+        "required": True,
+    },
+    "yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem": {
+        "description": "YOLO11n 姿态估计 (QNN FP16)",
+        "required": True,
+    },
+
+    # ── YOLO11 PyTorch 模型（CPU/GPU 推理） ──
     "yolo11s-ball.pt": {
         "description": "YOLO11s 羽毛球检测模型 (PyTorch)",
-        "required": True,
+        "required": False,
     },
     "yolo11n-pose.pt": {
         "description": "YOLO11n 姿态估计模型 (PyTorch)",
-        "required": False,  # RTMPose 用户不需要
+        "required": False,
     },
 
     # ── YOLO11 ONNX 模型 ──
@@ -37,16 +48,6 @@ WEIGHT_FILES = {
     },
     "yolo11n-pose.onnx": {
         "description": "YOLO11n 姿态估计模型 (ONNX)",
-        "required": False,
-    },
-
-    # ── QNN NPU 模型（高通 QCS8550 NPU） ──
-    "yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem": {
-        "description": "YOLO11s 羽毛球检测 (QNN FP16)",
-        "required": False,
-    },
-    "yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem": {
-        "description": "YOLO11n 姿态估计 (QNN FP16)",
         "required": False,
     },
     "yolo11s-ball_qcs8550_w8a8.qnn236.ctx.bin.aidem": {
