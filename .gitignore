@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.agents/
+
+# Local inputs and generated outputs
+results/
+outputs/
+*.log
+
+# Model weights — hosted on GitHub Releases
+# https://github.com/changjingzhi/Good-Badminton-main-X1/releases
+weights/*.pt
+weights/*.onnx
+weights/*.bin
+weights/*.aidem
+weights/*.pth
+# Keep the directory structure
+!weights/.gitkeep
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
