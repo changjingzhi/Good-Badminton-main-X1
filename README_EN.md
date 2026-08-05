@@ -70,11 +70,7 @@ pip install -r requirements.txt
 
 All weight files are hosted on the [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) page.
 
-**Method 1: Auto-download (recommended)**
-
-On first run, if required weight files are missing, the program will attempt to download them automatically from GitHub Releases.
-
-**Method 2: Manual download script**
+**Method 1: Manual download script**
 
 ```bash
 # Download required weight files (recommended, saves bandwidth)
@@ -93,20 +89,22 @@ python download_weights.py --list
 python download_weights.py --force
 ```
 
-**Method 3: Manual download**
+**Method 2: Manual download**
 
 Go to the [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) page, pick the weight files you need, and place them in the `weights/` directory.
 
-> 💡 **Bandwidth note**: `download_weights.py` downloads only the required `yolo11s-ball.pt` (~18 MB) by default. For QNN NPU models, ONNX variants, or other pose models, use `--all` or visit the Releases page to manually select files.
+> 💡 **Bandwidth note**: `download_weights.py` downloads only the 2 required QNN FP16 models (~27 MB) by default. For PyTorch/ONNX/RTMO or other models, use `--all` or visit the Releases page to manually select files.
 
 **All weight files:**
 
 | File | Purpose | Required |
 |------|------|------|
-| `yolo11s-ball.pt` | Shuttlecock detection model (PyTorch) | ✅ Yes |
-| `yolo11n-pose.pt` | Pose estimation model (PyTorch, yolo-pose mode) | No |
+| `yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem` | Shuttlecock detection (QNN FP16) | ✅ Yes |
+| `yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem` | Pose estimation (QNN FP16) | ✅ Yes |
+| `yolo11s-ball.pt` | Shuttlecock detection model (PyTorch) | No |
 | `yolo11s-ball.onnx` / `yolo11n-pose.onnx` | YOLO ONNX exported models | No |
-| `*_qcs8550_*.qnn236.ctx.bin.aidem` | QNN NPU models (Snapdragon only) | No |
+| `yolo11n-pose.pt` | Pose estimation model (PyTorch, yolo-pose mode) | No |
+| `*_qcs8550_*_w8a8.qnn236.ctx.bin.aidem` etc. | QNN NPU quantized variants | No |
 | `rtmo-s_*.onnx` / `rtmpose-s_*.onnx` | RTMPose/RTMO pose estimation (ONNX) | No |
 | `yolox_nano_*.onnx` | YOLOX-Nano person detection (ONNX) | No |
 
@@ -116,7 +114,7 @@ This project is optimized for Qualcomm® QNN NPU inference on the [Rhino Pi-X1 (
 
 Use `--use-qnn` to enable Snapdragon NPU inference via the AidLite QNN engine, replacing CPU/GPU inference for significantly lower latency and power consumption.
 
-> 💡 Download QNN models first: `python download_weights.py`
+> 💡 QNN models will be auto-downloaded on first run, or run: `python download_weights.py`
 
 ```bash
 # Enable QNN NPU inference
@@ -132,10 +130,10 @@ python main.py --use-qnn \
 ```text
 --video-path                 Input video path, required
 --output-dir                 Output directory, default outputs/<video_name>
---ball-model                 YOLO shuttlecock detection model path, default weights/yolo11s-ball.pt
+--ball-model                 YOLO shuttlecock detection model path, default weights/yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem
 --pose-family                Pose model family: rtmpose, rtmo, or yolo-pose
 --pose-mode                  RTMPose / RTMO mode: lightweight, balanced, performance
---yolo-pose-model            YOLO pose model path or model name, default yolo11n-pose.pt
+--yolo-pose-model            YOLO pose model path or model name, default weights/yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem
 --template-path              Court template image path; opens a file picker if omitted
 --pose-roi true|false                Show pose-detection ROI box, default true
 --display true|false                 Show OpenCV preview window, default true

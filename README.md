@@ -71,11 +71,7 @@ pip install -r requirements.txt
 
 所有权重文件托管在 [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) 页面。
 
-**方式一：自动下载（推荐）**
-
-程序首次运行时，如果检测到缺失的必需权重文件，会自动尝试从 GitHub Releases 下载。
-
-**方式二：手动运行下载脚本**
+**方式一：手动运行下载脚本**
 
 ```bash
 # 下载必需的权重文件（推荐，省流量）
@@ -94,20 +90,22 @@ python download_weights.py --list
 python download_weights.py --force
 ```
 
-**方式三：手动下载**
+**方式二：手动下载**
 
 前往 [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/releases) 页面，按需下载权重文件放到 `weights/` 目录。
 
-> 💡 **网络资源提示**：`download_weights.py` 默认仅下载必需的 `yolo11s-ball.pt`（约 18 MB）。如需 QNN NPU 模型、ONNX 变体或其他姿态模型，请使用 `--all` 或前往 Releases 页面手动选择下载。
+> 💡 **网络资源提示**：`download_weights.py` 默认仅下载 2 个 QNN FP16 必需模型（约 27 MB）。如需 PyTorch/ONNX/RTMO 等其他模型，请使用 `--all` 或前往 Releases 页面手动选择下载。
 
 **所有权重文件一览：**
 
 | 文件 | 用途 | 必需 |
 |------|------|------|
-| `yolo11s-ball.pt` | 羽毛球检测模型 (PyTorch) | ✅ 是 |
-| `yolo11n-pose.pt` | 姿态估计模型 (PyTorch, yolo-pose 模式) | 否 |
+| `yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem` | 羽毛球检测 (QNN FP16) | ✅ 是 |
+| `yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem` | 姿态估计 (QNN FP16) | ✅ 是 |
+| `yolo11s-ball.pt` | 羽毛球检测模型 (PyTorch) | 否 |
 | `yolo11s-ball.onnx` / `yolo11n-pose.onnx` | YOLO ONNX 导出模型 | 否 |
-| `*_qcs8550_*.qnn236.ctx.bin.aidem` | QNN NPU 推理模型（高通平台专用） | 否 |
+| `yolo11n-pose.pt` | 姿态估计模型 (PyTorch, yolo-pose 模式) | 否 |
+| `*_qcs8550_*_w8a8.qnn236.ctx.bin.aidem` 等 | QNN NPU 量化变体 | 否 |
 | `rtmo-s_*.onnx` / `rtmpose-s_*.onnx` | RTMPose/RTMO 姿态估计 (ONNX) | 否 |
 | `yolox_nano_*.onnx` | YOLOX-Nano 人体检测 (ONNX) | 否 |
 
@@ -117,7 +115,7 @@ python download_weights.py --force
 
 通过 `--use-qnn` 参数启用高通 NPU 推理，使用 AidLite QNN 推理引擎代替 CPU/GPU 推理，大幅降低延迟和功耗。
 
-> 💡 首次使用需先下载 QNN 模型：`python download_weights.py`
+> 💡 QNN 模型会在首次运行时自动下载，也可手动执行：`python download_weights.py`
 
 ```bash
 # 启用 QNN NPU 推理
@@ -133,10 +131,10 @@ python main.py --use-qnn \
 ```text
 --video-path                 输入视频路径，必填
 --output-dir                 输出目录，默认 outputs/<视频文件名>
---ball-model                 YOLO 羽毛球检测模型路径，默认 weights/yolo11s-ball.pt
+--ball-model                 YOLO 羽毛球检测模型路径，默认 weights/yolo11s-ball_qcs8550_fp16.qnn236.ctx.bin.aidem
 --pose-family                姿态模型族：rtmpose、rtmo 或 yolo-pose
 --pose-mode                  RTMPose / RTMO 档位：lightweight、balanced、performance
---yolo-pose-model            YOLO pose 模型路径或模型名，默认 yolo11n-pose.pt
+--yolo-pose-model            YOLO pose 模型路径或模型名，默认 weights/yolo11n-pose_qcs8550_fp16.qnn236.ctx.bin.aidem
 --template-path              球场模板图路径；不传时会弹出文件选择框
 --pose-roi true|false                是否显示姿态检测 ROI 框，默认 true
 --display true|false                 是否显示 OpenCV 预览窗口，默认 true
