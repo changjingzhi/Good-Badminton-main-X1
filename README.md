@@ -111,7 +111,11 @@ python download_weights.py --force
 | `rtmo-s_*.onnx` / `rtmpose-s_*.onnx` | RTMPose/RTMO 姿态估计 (ONNX) | 否 |
 | `yolox_nano_*.onnx` | YOLOX-Nano 人体检测 (ONNX) | 否 |
 
-### 第一次运行流程
+### Rhino Pi-X1 QNN NPU 推理加速
+
+本项目针对 [Rhino Pi-X1 (Ubuntu OS)](https://rhinopi.docs.aidlux.com/rhino-x1-ubuntu/) 平台做了高通 QNN NPU 推理优化。
+
+#### 基础运行流程
 
 1. 下载权重文件（参见上方步骤 0），准备输入视频。
 2. 运行基础命令：
@@ -141,9 +145,7 @@ python main.py --video-path videos/demo.mp4
 
 如果你换了视频视角、裁切方式或模板图，需要删除对应输出目录里的 `court_annotations.txt`，重新标注四点。
 
-### Rhino Pi-X1 QNN NPU 推理加速
-
-本项目针对 [Rhino Pi-X1 (Ubuntu OS)](https://rhinopi.docs.aidlux.com/rhino-x1-ubuntu/) 平台做了高通 QNN NPU 推理优化。
+#### QNN NPU 加速推理
 
 通过 `--use-qnn` 参数启用高通 NPU 推理，使用 AidLite QNN 推理引擎代替 CPU/GPU 推理，大幅降低延迟和功耗。
 

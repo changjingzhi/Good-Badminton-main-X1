@@ -110,7 +110,11 @@ Go to the [Releases](https://github.com/changjingzhi/Good-Badminton-main-X1/rele
 | `rtmo-s_*.onnx` / `rtmpose-s_*.onnx` | RTMPose/RTMO pose estimation (ONNX) | No |
 | `yolox_nano_*.onnx` | YOLOX-Nano person detection (ONNX) | No |
 
-### First Run Workflow
+### Rhino Pi-X1 QNN NPU Inference Acceleration
+
+This project is optimized for Qualcomm® QNN NPU inference on the [Rhino Pi-X1 (Ubuntu OS)](https://rhinopi.docs.aidlux.com/rhino-x1-ubuntu/) platform.
+
+#### Basic Run Workflow
 
 1. Download weight files (see Step 0 above) and prepare your input video.
 2. Run the basic command:
@@ -140,9 +144,7 @@ Why four court points are required:
 
 If the video angle, crop, or template image changes, delete the corresponding `court_annotations.txt` and annotate the four points again.
 
-### Rhino Pi-X1 QNN NPU Inference Acceleration
-
-This project is optimized for Qualcomm® QNN NPU inference on the [Rhino Pi-X1 (Ubuntu OS)](https://rhinopi.docs.aidlux.com/rhino-x1-ubuntu/) platform.
+#### QNN NPU Accelerated Inference
 
 Use `--use-qnn` to enable Snapdragon NPU inference via the AidLite QNN engine, replacing CPU/GPU inference for significantly lower latency and power consumption.
 
